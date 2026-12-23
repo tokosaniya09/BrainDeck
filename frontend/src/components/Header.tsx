@@ -34,7 +34,7 @@ const Header: React.FC<HeaderProps> = ({ queueStats, onReset, onOpenAuth }) => {
           {/* <div className="bg-indigo-600 p-1.5 rounded-lg shadow-sm shadow-indigo-200 dark:shadow-none"> */}
           <div>
             {/* <BrainCircuit className="w-6 h-6 text-white" /> */}
-            <img src="images/brain-cube.png" alt="" width="50" height="50" />
+            <img src="/images/brain-cube.png" alt="BrainDeck logo" width="50" height="50" className="rounded-lg" />
           </div>
           <span className="font-bold text-xl tracking-tight text-slate-800 dark:text-slate-100">BrainDeck AI</span>
         </div>

@@ -16,6 +16,24 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
 
   const currentQuestion = questions[currentQuestionIndex];
 
+  // Guard: never render question data when the list is empty/undefined,
+  // otherwise `currentQuestion.question` crashes the page.
+  if (!questions || questions.length === 0 || !currentQuestion) {
+    return (
+      <div className="max-w-xl mx-auto">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+          <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200 mb-2 flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
+            Quiz Check
+          </h3>
+          <p className="text-slate-600 dark:text-slate-400">
+            No quiz questions were generated for this study set. Try regenerating it.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   const handleChoiceClick = (index: number) => {
     if (isAnswered) return;
     setSelectedChoice(index);

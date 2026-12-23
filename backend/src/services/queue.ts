@@ -141,7 +141,7 @@ export class FlashcardQueueService {
         }
 
         // C. Save to Database using Repository
-        const newSetId = await this.studySetRepository.createStudySet(studySet, finalEmbedding);
+        const newSetId = await this.studySetRepository.createStudySet(studySet, finalEmbedding, ocrMetrics);
 
         // Link this new set to the user's history ONLY if userId exists
         if (userId) {

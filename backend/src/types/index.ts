@@ -12,6 +12,14 @@ export interface QuizQuestion {
   answer_index: number;
 }
 
+export interface OcrMeta {
+  text: string;
+  confidence: number;
+  wordCount: number;
+  lineCount: number;
+  durationMs: number;
+}
+
 export interface StudySet {
   id?: number; // Optional because it might not be saved yet
   topic: string;
@@ -19,4 +27,4 @@ export interface StudySet {
   estimated_study_time_minutes: number;
   flashcards: Flashcard[];
   example_quiz_questions: QuizQuestion[];
-}
+  ocr?: OcrMeta;

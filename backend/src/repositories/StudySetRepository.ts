@@ -1,9 +1,9 @@
 import { Pool } from 'pg';
-import { StudySet, Flashcard, QuizQuestion } from '../types';
+import { StudySet, Flashcard, QuizQuestion, OcrMeta } from '../types';
 import { logger } from '../utils/logger';
 
 export interface IStudySetRepository {
-  createStudySet(data: StudySet, embedding?: number[]): Promise<number>;
+  createStudySet(data: StudySet, embedding?: number[], ocrMetadata?: OcrMeta | null): Promise<number>;
   recordActivity(userId: number, studySetId: number): Promise<void>;
   getById(id: number): Promise<StudySet | null>;
   getUserHistory(userId: number, limit: number): Promise<any[]>;
@@ -18,19 +18,20 @@ export class PostgresStudySetRepository implements IStudySetRepository {
     this.pool = pool;
   }
 
-  async createStudySet(data: StudySet, embedding?: number[]): Promise<number> {
+  async createStudySet(data: StudySet, embedding?: number[], ocrMetadata?: OcrMeta | null): Promise<number> {
     const client = await this.pool.connect();
-    
+
     try {
       await client.query('BEGIN');
 
       const vectorString = embedding ? JSON.stringify(embedding) : null;
-      
+      const ocrJson = ocrMetadata ? JSON.stringify(ocrMetadata) : null;
+
       const setRes = await client.query(
-        `INSERT INTO study_sets (topic, summary, estimated_study_time_minutes, embedding) 
-         VALUES ($1, $2, $3, $4) 
+        `INSERT INTO study_sets (topic, summary, estimated_study_time_minutes, embedding, ocr_metadata)
+         VALUES ($1, $2, $3, $4, $5)
          RETURNING id`,
-        [data.topic, data.summary, data.estimated_study_time_minutes, vectorString]
+        [data.topic, data.summary, data.estimated_study_time_minutes, vectorString, ocrJson]
       );
       const setId = setRes.rows[0].id;
 
@@ -102,11 +103,13 @@ export class PostgresStudySetRepository implements IStudySetRepository {
       }));
 
       return {
+        id: set.id,
         topic: set.topic,
         summary: set.summary,
         estimated_study_time_minutes: set.estimated_study_time_minutes,
         flashcards,
-        example_quiz_questions
+        example_quiz_questions,
+        ocr: set.ocr_metadata ?? undefined,
       };
     } finally {
       client.release();

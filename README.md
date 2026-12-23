@@ -1,6 +1,6 @@
-# 🧠 FlashMind AI
+# 🧠 BrainDeck AI
 
-**FlashMind AI** is an intelligent study companion that instantly transforms any topic into a comprehensive study set. Powered by **Google Gemini 2.5**, it generates interactive flashcards and quizzes, using **Vector Semantic Search** to cache and retrieve similar topics instantly.
+**BrainDeck AI** is an intelligent study companion that instantly transforms any topic into a comprehensive study set. Powered by **Google Gemini 2.5**, it generates interactive flashcards and quizzes, using **Vector Semantic Search** to cache and retrieve similar topics instantly.
 
 <!-- ![License](https://img.shields.io/badge/license-MIT-blue.svg) -->
 ![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-blue)
@@ -46,8 +46,8 @@
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/flashmind-ai.git
-cd flashmind-ai
+git clone https://github.com/tokosaniya09/BrainDeck.git
+cd BrainDeck
 ```
 
 ### 2. Environment Setup
